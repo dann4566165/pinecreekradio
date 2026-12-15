@@ -68,3 +68,15 @@ Local validation (no email sent):
 php -l contact.php
 php tests/contact.test.php
 ```
+
+## Updating upcoming shows
+
+Edit `shows.json` on GitHub. It is an empty JSON array until shows are booked. Use one object per performance, with a Michigan-local date in YYYY-MM-DD format. Only date and venue are required; location, time, description, and url are optional. Example (illustrative only):
+
+```json
+[
+  {"date":"2027-02-06","venue":"Example Venue","location":"Michigan","time":"9 PM","description":"Live music","url":"https://example.com"}
+]
+```
+
+The homepage automatically sorts shows and hides dates before today in America/Detroit. Same-day shows stay visible through the evening. Leave the array empty to show the friendly no-dates message. Music bingo lives at `bingo.html`; its booking link opens the homepage form with the correct event type selected. Test the schedule helper with `node --test tests/shows.test.js`.
