@@ -1,519 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pine Creek Radio | Live Music & Music Bingo</title>
-    <meta name="description" content="Live music and live band music bingo with Pine Creek Radio. Sing along, mark your card, and bring a fun night of music to your bar, party, or fundraiser.">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap');
-        
-        :root {
-            --dark: #0a1428;
-            --orange: #e76f3c;
-            --accent: #ffd166;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Roboto', sans-serif;
-            background: var(--dark);
-            color: #f4f4f4;
-            line-height: 1.6;
-        }
-        
-        .hero {
-            /* Let tall content expand instead of centering above the section. */
-            min-height: 100vh;
-            min-height: 100svh;
-            background: linear-gradient(rgba(10, 20, 40, 0.85), rgba(10, 20, 40, 0.85)), 
-                        url('https://i.imgur.com/placeholder.jpg') center/cover no-repeat;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-        }
-        
-        .hero-content {
-            max-width: 800px;
-            padding: 2rem;
-        }
-        
-        .logo {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 0.5rem;
-        }
-
-        .logo-image {
-            display: block;
-            height: auto;
-            border-radius: 24px;
-            box-shadow: 0 0 20px rgba(231, 111, 60, 0.5);
-        }
-
-        .logo--nav {
-            margin: 0;
-        }
-
-        .logo--nav .logo-image {
-            width: 72px;
-            border-radius: 14px;
-        }
-
-        .logo--hero .logo-image {
-            width: min(70vw, 380px);
-            border-radius: 28px;
-        }
-
-        .logo--footer .logo-image {
-            width: 130px;
-            border-radius: 18px;
-        }
-        
-        .tagline {
-            font-size: 1.8rem;
-            color: var(--accent);
-            margin-bottom: 1rem;
-        }
-        
-        .subtag {
-            font-size: 1.3rem;
-            margin-bottom: 2rem;
-            color: #ddd;
-        }
-        
-        .cta-button {
-            display: inline-block;
-            background: var(--orange);
-            color: white;
-            padding: 1rem 2.5rem;
-            font-size: 1.2rem;
-            font-weight: bold;
-            border-radius: 50px;
-            text-decoration: none;
-            margin: 0.5rem;
-            transition: all 0.3s;
-        }
-        
-        .cta-button:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(231, 111, 60, 0.4);
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .social-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.65rem;
-            color: white;
-            background: rgba(19, 34, 63, 0.82);
-            border: 2px solid rgba(255, 255, 255, 0.18);
-            border-radius: 50px;
-            padding: 0.75rem 1.25rem;
-            font-size: 1.1rem;
-            font-weight: 700;
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-
-        .social-link:hover {
-            transform: translateY(-4px);
-            border-color: var(--orange);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
-        }
-
-        .social-link svg {
-            width: 1.35rem;
-            height: 1.35rem;
-            flex: 0 0 auto;
-            fill: currentColor;
-        }
-        
-        nav {
-            /* Reserve the header's actual height, including wrapped mobile links. */
-            position: sticky;
-            top: 0;
-            width: 100%;
-            background: rgba(10, 20, 40, 0.95);
-            padding: 1rem 0;
-            z-index: 100;
-            backdrop-filter: blur(10px);
-        }
-        
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            margin-left: 2rem;
-            font-weight: 500;
-        }
-        
-        section {
-            padding: 5rem 0;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding-left: 2rem;
-            padding-right: 2rem;
-        }
-        
-        h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            color: var(--accent);
-        }
-        
-        .about {
-            background: #13223f;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-        
-        .band-photo {
-            border-radius: 12px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-            width: 100%;
-        }
-        
-        .services {
-            background: var(--dark);
-        }
-        
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        
-        .service-card {
-            background: #13223f;
-            padding: 2.5rem;
-            border-radius: 12px;
-            text-align: center;
-            transition: transform 0.3s;
-        }
-        
-        .service-card:hover {
-            transform: translateY(-10px);
-        }
-        
-        .contact {
-            background: #13223f;
-        }
-        
-        .contact h2 { margin-bottom: 1rem; }
-        .contact-intro {
-            max-width: 600px;
-            margin: 0 auto 2rem;
-            text-align: center;
-            color: #ddd;
-        }
-
-        .booking-form {
-            max-width: 680px;
-            margin: 0 auto;
-            display: grid;
-            gap: 1.25rem;
-        }
-        .booking-form .field-row {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1rem;
-        }
-        .booking-form label {
-            display: block;
-            font-weight: 700;
-            margin-bottom: .35rem;
-        }
-        .booking-form label span { color: #c2cbd9; font-weight: 400; font-size: .85rem; }
-        .booking-form input, .booking-form textarea, .booking-form select {
-            width: 100%;
-            min-width: 0;
-            padding: .85rem 1rem;
-            border: 1px solid #ffffff29;
-            border-radius: 8px;
-            background: #1e2f4d;
-            color: white;
-            font: inherit;
-            color-scheme: dark;
-        }
-        .booking-form textarea { resize: vertical; }
-        .booking-form input::placeholder, .booking-form textarea::placeholder { color: #b6c1d1; }
-        .booking-form :is(input, textarea, select, button):focus-visible {
-            outline: 3px solid var(--accent);
-            outline-offset: 3px;
-        }
-        .booking-form button {
-            background: var(--orange);
-            color: #0a1428;
-            padding: 1rem;
-            font: inherit;
-            font-size: 1.1rem;
-            font-weight: bold;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-        }
-        .booking-form button:disabled { opacity: .65; cursor: wait; }
-        .booking-form .form-note { font-size: .85rem; color: #c2cbd9; text-align: center; }
-        .booking-form .form-status { text-align: center; font-weight: 700; }
-        .booking-form .form-status:empty { display: none; }
-        .booking-form .form-status[data-state="error"] { color: #ffb4a5; }
-        .booking-form[hidden], .booking-confirmation[hidden], .contact-intro[hidden] {
-            display: none;
-        }
-        .booking-confirmation {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: clamp(2rem, 6vw, 3.5rem) 1.5rem;
-            background: #1e2f4d;
-            border: 1px solid #a9edc966;
-            border-radius: 16px;
-            text-align: center;
-        }
-        .booking-confirmation:focus-visible {
-            outline: 3px solid var(--accent);
-            outline-offset: 4px;
-        }
-        .booking-confirmation .confirmation-icon {
-            display: grid;
-            place-items: center;
-            width: 72px;
-            height: 72px;
-            margin: 0 auto 1.25rem;
-            border-radius: 50%;
-            background: #a9edc922;
-            color: #a9edc9;
-            font-size: 2.5rem;
-        }
-        .booking-confirmation h3 {
-            font-family: 'Playfair Display', serif;
-            color: var(--accent);
-            font-size: clamp(1.75rem, 5vw, 2.5rem);
-            margin-bottom: .75rem;
-        }
-        .booking-confirmation p {
-            font-size: 1.15rem;
-            color: #ddd;
-            max-width: 460px;
-            margin: 0 auto;
-        }
-        .booking-form .booking-website {
-            position: absolute;
-            left: -10000px;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-        }
-        @media (max-width: 600px) {
-            .booking-form .field-row { grid-template-columns: minmax(0, 1fr); }
-        }
-
-        .footer {
-            background: #0a1428;
-            text-align: center;
-            padding: 3rem 0;
-            border-top: 4px solid var(--orange);
-        }
-        
-        .retro-star {
-            color: var(--accent);
-            font-size: 1.5rem;
-        }
-
-        section[id] { scroll-margin-top: 110px; }
-        a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
-        .bingo { background: #0b252d; }
-        .bingo-intro { max-width: 760px; margin: 0 auto 3rem; text-align: center; }
-        .bingo-kicker { color: #9ed1bf; text-transform: uppercase; letter-spacing: .18em; font-weight: 700; font-size: .85rem; }
-        .bingo h2 { margin: .65rem 0 1rem; font-size: clamp(2rem, 5vw, 3rem); }
-        .bingo-lead { font-size: clamp(1.4rem, 3vw, 1.85rem); color: #fff0cd; margin-bottom: 1rem; }
-        .bingo-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 3rem; align-items: center; }
-        .bingo-copy > p { margin-bottom: 1.5rem; }
-        .bingo-steps { display: grid; gap: 1.5rem; margin: 2rem 0; padding-left: 1.5rem; }
-        .bingo-steps li { padding-left: .5rem; }
-        .bingo-steps li::marker { color: var(--accent); font-size: 1.4rem; }
-        .bingo-steps h3 { color: #fff0cd; font-size: 1.15rem; }
-        .bingo-steps p { color: #d4dfdf; }
-        .bingo-card-link { display: block; border-radius: 12px; overflow: hidden; box-shadow: 0 16px 40px #0006; }
-        /* Show the complete middle card from the supplied phone screenshot. */
-        .bingo-card-crop { display: block; position: relative; aspect-ratio: 675 / 874; overflow: hidden; background: #0a1428; }
-        .bingo-card-crop img { position: absolute; width: 105.1852%; height: auto; max-width: none; left: -2.5185%; top: -51.4874%; }
-        .bingo figcaption { color: #bdcece; font-size: .85rem; margin-top: .8rem; }
-        .bingo-booking { border-top: 1px solid #ffffff29; padding-top: 1.5rem; }
-        .bingo-booking .cta-button { margin-left: 0; color: #0a1428; background: var(--accent); }
-        .bingo-photo { width: calc(50% - 2rem); margin: 3.5rem auto 0 0; }
-        .bingo-photo img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
-        @media (prefers-reduced-motion: reduce) {
-            .cta-button, .social-link, .service-card { transition: none; }
-        }
-        
-        @media (max-width: 768px) {
-            .nav-container { padding: 0 1rem; }
-            .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem 1rem; }
-            .nav-links a { margin-left: 0; font-size: .9rem; }
-            .bingo-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-            .bingo-card { width: min(100%, 420px); margin: 0 auto; }
-            .bingo-photo { width: 100%; }
-            .bingo-booking .cta-button { font-size: 1rem; padding: 1rem 1.5rem; }
-            .logo--nav .logo-image {
-                width: 58px;
-            }
-            .logo--hero .logo-image {
-                width: min(72vw, 300px);
-                border-radius: 22px;
-            }
-            .logo--footer .logo-image {
-                width: 112px;
-            }
-            .about {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pine Creek Radio | Variety Hits Duo</title>
+<meta name="description" content="Pine Creek Radio is a Michigan-based variety hits duo. Watch our performances, follow along, find upcoming shows, or get in touch.">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="nav-container">
-            <div class="logo logo--nav">
-                <img src="media/pinecreekradiologo.jpeg" alt="Pine Creek Radio" class="logo-image">
-            </div>
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#music-bingo">Music Bingo</a>
-                <a href="#contact">Contact</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero" style="background-image: linear-gradient(rgba(10,20,40,0.8), rgba(10,20,40,0.8)), url('media/garagband2.png');">
-        <div class="hero-content">
-            <h1 class="logo logo--hero">
-                <img src="media/pinecreekradiologo.jpeg" alt="Pine Creek Radio" class="logo-image">
-            </h1>
-            <p class="tagline">Variety Hits Duo</p>
-            <p class="subtag">LIVE MUSIC FOR EVENTS • PARTIES • BARS</p>
-            
-            <div style="margin: 2rem 0;">
-                <a href="#contact" class="cta-button">Contact/Bookings</a>
-                <a href="#music-bingo" class="social-link">Explore Music Bingo</a>
-            </div>
-            
+<main>
+    <header>
+        <h1><img src="media/pinecreekradiologo.jpeg" alt="Pine Creek Radio"></h1>
+        <p class="tagline">Variety Hits Duo</p>
+        <p class="bio">Pine Creek Radio is a Michigan-based variety hits duo playing classic rock, modern pop, alternative, country, and everything in between. Featuring guitar, vocals, and electronic drums, we love taking requests, getting the crowd involved, and even welcoming guest singers from the audience.</p>
+    </header>
             <div class="social-links">
                 <a href="https://www.youtube.com/@pinecreekradio" target="_blank" rel="noopener noreferrer" class="social-link">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.1 31.1 0 0 0 0 12a31.1 31.1 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.1 31.1 0 0 0 24 12a31.1 31.1 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
                     </svg>
-                    YouTube
+                    <span>YouTube</span><span class="external" aria-hidden="true">↗</span>
                 </a>
                 <a href="https://www.tiktok.com/@pinecreekradio" target="_blank" rel="noopener noreferrer" class="social-link">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M17.1 2c.4 3 2.1 4.8 4.9 5v3.4a8.5 8.5 0 0 1-4.8-1.5v7.2c0 3.6-2.4 5.9-5.9 5.9-3.4 0-6-2.4-6-5.7 0-3.5 2.8-5.9 6.4-5.6v3.5c-1.6-.3-2.8.6-2.8 2 0 1.3 1 2.2 2.3 2.2 1.5 0 2.4-.8 2.4-2.7V2h3.5z"/>
                     </svg>
-                    TikTok
+                    <span>TikTok</span><span class="external" aria-hidden="true">↗</span>
                 </a>
             </div>
-        </div>
+
+    <section class="shows" aria-labelledby="shows-title">
+        <h2 id="shows-title">Upcoming Shows</h2>
+        <div class="shows-empty" id="shows-empty" role="status"><strong>More dates coming soon!</strong><p>Follow us on social media for updates.</p></div>
+        <ul class="show-list" id="show-list" hidden></ul>
     </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div>
-            <img src="media/garagband2.png" alt="Pine Creek Radio Live" class="band-photo" style="max-height: 500px; object-fit: cover;">
-        </div>
-        <div>
-            <h2 style="text-align: left;">Fun Casual Live Music</h2>
-            <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">Pine Creek Radio is a dynamic variety hits duo bringing the energy and nostalgia of classic rock, modern pop, alternative, country, and everything in between to your event.</p>
-            <p>Our duo features guitar, vocals, and electronic drums, with a sound tailored to your venue. We encourage requests, love getting the crowd involved, and have even welcomed guest singers from the audience. For another way to join the fun, check out our <a href="#music-bingo" style="color: var(--accent);">Live Band Music Bingo</a>.</p>
-
-            <div style="margin-top: 3rem;">
-                <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
-                    <span class="retro-star">★</span>
-                    <p><strong>Parties • Bars • Events</strong></p>
-                </div>
-                <div style="display: flex; gap: 1rem;">
-                    <span class="retro-star">★</span>
-                    <p><strong>Festivals • Private Gatherings</strong></p>
-                </div>
-                <div style="display: flex; gap: 1rem;">
-                    <span class="retro-star">★</span>
-                    <p><strong>Live Band Musical Bingo (great for fundraisers)</strong></p>
-                </div>
-                <div style="display: flex; gap: 1rem;">
-                    <span class="retro-star">★</span>
-                    <p><strong>Live Band Karaoke</strong></p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Live Band Music Bingo -->
-    <section id="music-bingo" class="bingo" aria-labelledby="bingo-title">
-        <div class="bingo-intro">
-            <p class="bingo-kicker">Listen & Play Along with us!</p>
-            <h2 id="bingo-title">Live Band Music Bingo</h2>
-        </div>
-        <div class="bingo-layout">
-            <div class="bingo-copy">
-                <h3>A concert you can play along with.</h3>
-                <p>Turn a night of live music into a game everyone can join. We play the songs live, you find them on your card, and the whole room gets in on the fun.</p>
-                <p>Rock, pop, alternative, country, and familiar sing-alongs meet a card full of song titles. Bring your friends, listen for your favorites, and enjoy the music while you play.</p>
-                <ul class="bingo-steps">
-                    <li><h3>Grab a card</h3><p>Your bingo card has song titles in place of numbers.</p></li>
-                    <li><h3>Listen for your songs</h3><p>When we play a song on your card, mark its square.</p></li>
-                    <li><h3>Call out bingo!</h3><p>When you complete a row you win the round!</p></li>
-                </ul>
-                <div class="bingo-booking">
-                    <h3>Bring music bingo to your crowd.</h3>
-                    <p>A fun fit for bars, private parties, community events, and fundraisers. Tell us your date, location, and what you have in mind. We can adapt for different prize / entry situations based on your event. </p>
-                    <a class="cta-button" href="#contact" id="bookMusicBingo">Book Music Bingo</a>
-                </div>
-            </div>
-            <figure class="bingo-card">
-                <a class="bingo-card-link" href="media/music-bingo-card-screenshot.jpeg" target="_blank" rel="noopener noreferrer" aria-label="View the sample Pine Creek Radio music bingo card image (opens in a new tab)">
-                    <span class="bingo-card-crop"><img src="media/music-bingo-card-screenshot.jpeg" alt="Pine Creek Radio sample music bingo card with a five-by-five grid of song titles and a free space in the center." width="710" height="1536" loading="lazy"></span>
-                </a>
-                <figcaption>A sample of our music bingo cards. Setlists/Themes can be custom for your event!</figcaption>
-            </figure>
-        </div>
-        <figure class="bingo-photo">
-            <img src="media/bingocelebration.png" alt="Friends celebrating a music bingo win while Pine Creek Radio performs live in a bar." width="1536" height="1024" loading="lazy">
-            <figcaption>AI generated people really enjoy bingo! Real people enjoy it even more!</figcaption>
-        </figure>
-    </section>
-
-    <!-- Contact Form -->
+    <details id="booking">
+        <summary class="booking-toggle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span>Contact &amp; Booking</span>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
     <section id="contact" class="contact">
-        <h2>Get In Touch</h2>
-        <p class="contact-intro" id="contactIntro">Let's bring some live music to your next event! Tell us a little about what you're planning and we'll get back to you about availability and details.</p>
+        <h2 class="sr-only">Contact &amp; Booking</h2>
+        <p class="contact-intro" id="contactIntro">Tell us a little about what you have in mind. We'll get back to you about availability and details.</p>
         <form class="booking-form" id="contactForm" action="contact.php" method="post">
             <div class="field-row">
                 <div>
@@ -571,18 +100,14 @@
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div>
-            <div class="logo logo--footer">
-                <img src="media/pinecreekradiologo.jpeg" alt="Pine Creek Radio" class="logo-image">
-            </div>
-            <p style="margin: 1rem 0;">Variety Hits Duo • Live Music for Events</p>
-            <p>&copy; 2026 Pine Creek Radio. All Rights Reserved.</p>
-        </div>
-    </footer>
 
-    <script>
+    </details>
+</main>
+<footer class="footer">
+    <a id="music-bingo" href="bingo.html">Live Band Music Bingo</a>
+    <p>&copy; 2026 Pine Creek Radio</p>
+</footer>
+<script>
         // Send booking inquiries to the server, not to the visitor's email app.
         const contactForm = document.getElementById('contactForm');
         const contactStatus = document.getElementById('contactStatus');
@@ -590,11 +115,10 @@
         const bookingConfirmation = document.getElementById('bookingConfirmation');
         const submitButton = contactForm.querySelector('button[type="submit"]');
 
-        document.getElementById('bookMusicBingo').addEventListener('click', () => {
-            if (!contactForm.hidden) {
-                document.getElementById('bookingType').value = 'Live Band Music Bingo';
-            }
-        });
+        if (new URLSearchParams(location.search).get('booking') === 'bingo' || location.hash === '#contact') {
+            document.getElementById('booking').open = true;
+            if (new URLSearchParams(location.search).get('booking') === 'bingo') document.getElementById('bookingType').value = 'Live Band Music Bingo';
+        }
 
         contactForm.addEventListener('submit', async function(e) {
             e.preventDefault();
@@ -634,18 +158,8 @@
             }
         });
 
-        // Smooth scrolling for nav links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-                    });
-                }
-            });
-        });
-    </script>
+
+</script>
+<script src="shows.js" defer></script>
 </body>
 </html>

@@ -22,6 +22,8 @@ jobs:
         run: |
           php -l contact.php
           php tests/contact.test.php
+      - name: Validate upcoming show dates
+        run: node --test tests/shows.test.js
 
   deploy:
     needs: check
