@@ -156,3 +156,6 @@ details[open] .chevron { transform:rotate(180deg); }
 .footer p { margin-top:.65rem; }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } body::before { position:absolute; height:100%; } .social-link,.booking-toggle { transition:none; } .social-link:hover { transform:none; } }
 @media(max-width:380px) { main { padding-inline:.85rem; } }
+
+[hidden] { display:none !important; }
+@media(prefers-reduced-motion:reduce) { body { position:relative; } }
